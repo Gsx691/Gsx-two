@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#13232e" />
+    <title>人体动作识别系统｜产品介绍</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #13232e;
+        --navy-soft: #1d3442;
+        --green: #1f8f61;
+        --mint: #72e0ad;
+        --paper: #f3f7f4;
+        --card: #ffffff;
+        --ink: #19262f;
+        --muted: #66756f;
+        --line: #dce7e0;
+        --shadow: 0 24px 70px rgba(19, 35, 46, 0.12);
+        font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 8% 4%, rgba(114, 224, 173, 0.15), transparent 28rem),
+          var(--paper);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 36px));
+        margin-inline: auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 0 max(18px, calc((100vw - 1120px) / 2));
+        border-bottom: 1px solid rgba(25, 38, 47, 0.08);
+        background: rgba(243, 247, 244, 0.9);
+        backdrop-filter: blur(16px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        color: white;
+        border-radius: 13px;
+        background: var(--navy);
+        box-shadow: 0 8px 24px rgba(19, 35, 46, 0.18);
+      }
+
+      .brand-mark svg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .brand strong,
+      .brand small {
+        display: block;
+      }
+
+      .brand strong {
+        font-size: 15px;
+      }
+
+      .brand small {
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      nav a {
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        color: var(--green);
+      }
+
+      nav .nav-action {
+        padding: 10px 16px;
+        color: white;
+        border-radius: 999px;
+        background: var(--green);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        align-items: center;
+        gap: 58px;
+        min-height: 610px;
+        padding-block: 72px 86px;
+      }
+
+      .eyebrow {
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin: 16px 0 22px;
+        font-size: clamp(42px, 5vw, 68px);
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+      }
+
+      .hero-copy > p {
+        max-width: 510px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.8;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 21px;
+        border-radius: 14px;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .button-primary {
+        color: white;
+        background: var(--green);
+        box-shadow: 0 14px 32px rgba(31, 143, 97, 0.22);
+      }
+
+      .button-secondary {
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+
+      .trust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin: 28px 0 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 13px;
+        list-style: none;
+      }
+
+      .trust li::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 7px;
+        border-radius: 50%;
+        background: var(--mint);
+      }
+
+      .hero-preview {
+        position: relative;
+        overflow: hidden;
+        min-height: 390px;
+        padding: 30px;
+        color: white;
+        border-radius: 30px;
+        background:
+          radial-gradient(circle at 80% 15%, rgba(114, 224, 173, 0.3), transparent 15rem),
+          var(--navy);
+        box-shadow: var(--shadow);
+      }
+
+      .preview-label {
+        display: inline-flex;
+        padding: 7px 11px;
+        color: var(--mint);
+        border: 1px solid rgba(114, 224, 173, 0.25);
+        border-radius: 999px;
+        font-size: 12px;
+      }
+
+      .preview-hand {
+        display: grid;
+        min-height: 285px;
+        place-items: center;
+      }
+
+      .preview-hand svg {
+        width: 260px;
+        max-width: 85%;
+        filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.24));
+      }
+
+      .crosshair {
+        stroke: var(--mint);
+        stroke-width: 4;
+      }
+
+      .preview-status {
+        position: absolute;
+        right: 28px;
+        bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 12px;
+      }
+
+      .preview-status::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 0 6px rgba(114, 224, 173, 0.13);
+      }
+
+      section {
+        padding-block: 88px;
+      }
+
+      .heading {
+        max-width: 620px;
+        margin-bottom: 36px;
+      }
+
+      .heading h2 {
+        margin: 10px 0 0;
+        font-size: clamp(32px, 4vw, 46px);
+        letter-spacing: -0.045em;
+      }
+
+      .heading p {
+        margin: 14px 0 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+
+      .feature {
+        min-height: 190px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .feature span {
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .feature h3 {
+        margin: 44px 0 9px;
+        font-size: 20px;
+      }
+
+      .feature p {
+        margin-bottom: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .gesture-section {
+        color: white;
+        background: var(--navy);
+      }
+
+      .gesture-section .eyebrow {
+        color: var(--mint);
+      }
+
+      .gesture-section .heading p {
+        color: rgba(255, 255, 255, 0.62);
+      }
+
+      .gestures {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+      }
+
+      .gesture {
+        overflow: hidden;
+        padding: 20px 22px 24px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 24px;
+        background: var(--navy-soft);
+      }
+
+      .gesture-visual {
+        display: grid;
+        height: 170px;
+        place-items: center;
+        border-radius: 18px;
+        background: rgba(5, 14, 20, 0.2);
+      }
+
+      .gesture-visual svg {
+        width: 150px;
+        height: 150px;
+      }
+
+      .gesture span {
+        display: block;
+        margin-top: 16px;
+        color: var(--mint);
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .gesture h3 {
+        margin: 7px 0;
+        font-size: 20px;
+      }
+
+      .gesture p {
+        margin-bottom: 0;
+        color: rgba(255, 255, 255, 0.62);
+        line-height: 1.65;
+      }
+
+      .hand-fill {
+        fill: #f4c6a4;
+      }
+
+      .hand-line {
+        fill: none;
+        stroke: #fff1e7;
+        stroke-linecap: round;
+        stroke-width: 8;
+      }
+
+      .hand-joint {
+        fill: var(--mint);
+      }
+
+      .motion {
+        fill: none;
+        stroke: var(--mint);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 4;
+      }
+
+      .install {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+      }
+
+      .steps {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .steps li {
+        display: grid;
+        grid-template-columns: 50px 1fr;
+        gap: 16px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .steps b {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        color: white;
+        border-radius: 13px;
+        background: var(--green);
+      }
+
+      .steps h3 {
+        margin: 0 0 7px;
+        font-size: 18px;
+      }
+
+      .steps p,
+      .requirements p,
+      .requirements li {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .steps p {
+        margin: 0;
+      }
+
+      .requirements {
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 23px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .requirements h3 {
+        margin: 10px 0 12px;
+        font-size: 27px;
+      }
+
+      .requirements ul {
+        padding-left: 19px;
+        line-height: 2;
+      }
+
+      .local-path {
+        overflow-wrap: anywhere;
+        padding: 12px;
+        color: var(--navy);
+        border-radius: 11px;
+        background: #eef8f2;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+      }
+
+      .download-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 34px;
+        padding: 44px;
+        color: white;
+        border-radius: 28px;
+        background:
+          radial-gradient(circle at 88% 15%, rgba(114, 224, 173, 0.28), transparent 17rem),
+          var(--navy);
+        box-shadow: var(--shadow);
+      }
+
+      .download-card h2 {
+        margin: 10px 0;
+        font-size: clamp(31px, 4vw, 45px);
+      }
+
+      .download-card p {
+        margin-bottom: 0;
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      .download-card .eyebrow {
+        color: var(--mint);
+      }
+
+      .download-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .button-light {
+        color: var(--navy);
+        background: white;
+      }
+
+      .sha-link {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 12px;
+      }
+
+      footer {
+        display: flex;
+        min-height: 130px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-inline: max(18px, calc((100vw - 1120px) / 2));
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        background: white;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .install {
+          grid-template-columns: 1fr;
+        }
+
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .gestures {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .download-card,
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 640px) {
+        nav a:not(.nav-action) {
+          display: none;
+        }
+
+        .hero {
+          min-height: 0;
+          padding-block: 56px 72px;
+        }
+
+        .features,
+        .gestures {
+          grid-template-columns: 1fr;
+        }
+
+        .feature {
+          min-height: 160px;
+        }
+
+        .feature h3 {
+          margin-top: 28px;
+        }
+
+        .download-card {
+          padding: 30px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path
+              d="M10 17V7.5a2 2 0 0 1 4 0v8-4.5a2 2 0 0 1 4 0V16v-2.5a2 2 0 0 1 4 0V17v-1a2 2 0 0 1 4 0v5.5C26 26 22.5 29 18 29h-1c-3 0-5.5-1.5-8-5l-3.5-5a2.2 2.2 0 0 1 3.5-2.6L10 18z"
+              fill="#72e0ad"
+            />
+          </svg>
+        </span>
+        <span><strong>灵动控制</strong><small>人体动作识别系统</small></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#features">产品特点</a>
+        <a href="#gestures">操作手势</a>
+        <a href="#install">安装使用</a>
+        <a class="nav-action" href="#download">下载安装</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="hero-copy">
+          <span class="eyebrow">WINDOWS 本地视觉交互</span>
+          <h1>不用触碰，<br />也能控制电脑。</h1>
+          <p>
+            通过普通摄像头识别手势，完成指向、点击、拖动和页面滚动。
+            摄像头画面只在本机处理，默认不保存、不上传。
+          </p>
+          <div class="actions">
+            <a class="button button-primary" data-download href="#download">获取本地安装包</a>
+            <a class="button button-secondary" href="#gestures">查看手势操作</a>
+          </div>
+          <ul class="trust">
+            <li>Windows 10/11</li>
+            <li>本地账号登录</li>
+            <li>视频不离开电脑</li>
+          </ul>
+        </div>
+        <div class="hero-preview" aria-label="手部识别界面示意">
+          <span class="preview-label">摄像头识别示意</span>
+          <div class="preview-hand">
+            <svg viewBox="0 0 320 320" role="img" aria-label="食指指向与十字准星">
+              <path
+                class="hand-fill"
+                d="M96 177V103a15 15 0 0 1 30 0v52-70a15 15 0 0 1 30 0v69-51a15 15 0 0 1 30 0v63-35a15 15 0 0 1 30 0v66c0 42-27 69-69 69h-8c-25 0-43-11-62-36l-31-41a17 17 0 0 1 27-20l23 26z"
+              />
+              <path
+                class="hand-line"
+                d="M126 151v-42m30 35v-51m30 49v-29m30 35v-5m-94 14 19 21m-12 70c-6-2-12-7-18-15l-26-34"
+              />
+              <circle class="hand-joint" cx="126" cy="103" r="5" />
+              <circle class="hand-joint" cx="156" cy="93" r="5" />
+              <circle class="hand-joint" cx="186" cy="102" r="5" />
+              <circle class="hand-joint" cx="216" cy="112" r="5" />
+              <circle class="crosshair" cx="126" cy="89" r="13" fill="none" />
+              <path class="crosshair" d="M126 58v17m0 28v17M95 89h17m28 0h17" />
+            </svg>
+          </div>
+          <span class="preview-status">手部跟踪正常 · 系统就绪</span>
+        </div>
+      </section>
+
+      <section id="features" class="shell">
+        <div class="heading">
+          <span class="eyebrow">简单、安全、直接</span>
+          <h2>把双手变成自然输入设备</h2>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <span>01</span>
+            <h3>本地识别</h3>
+            <p>识别和账号数据均保存在本机，摄像头视频不会自动上传。</p>
+          </article>
+          <article class="feature">
+            <span>02</span>
+            <h3>桌面控制</h3>
+            <p>获得 Windows 授权后，可用手势移动指针、点击与拖动。</p>
+          </article>
+          <article class="feature">
+            <span>03</span>
+            <h3>连续滚动</h3>
+            <p>双指上下移动滚屏，短暂丢失指尖时保持最后滚动方向。</p>
+          </article>
+          <article class="feature">
+            <span>04</span>
+            <h3>安全暂停</h3>
+            <p>双手张掌立即暂停并释放鼠标，再次张掌恢复运行。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gestures" class="gesture-section">
+        <div class="shell">
+          <div class="heading">
+            <span class="eyebrow">六个动作快速上手</span>
+            <h2>操作手势</h2>
+            <p>首次使用请先运行系统内的测试示例；保持手部完整进入画面，动作稳定后再执行。</p>
+          </div>
+          <div class="gestures">
+            <article class="gesture">
+              <div class="gesture-visual">
+                <svg viewBox="0 0 160 160" aria-label="五掌张开">
+                  <path class="hand-fill" d="M52 91V48a8 8 0 0 1 16 0v29-40a8 8 0 0 1 16 0v36-34a8 8 0 0 1 16 0v38-22a8 8 0 0 1 16 0v42c0 25-15 41-40 41h-5c-15 0-26-7-36-20l-18-24a9 9 0 0 1 14-11l12 14z" />
+                  <path class="hand-line" d="M68 76V48m16 27V36m16 37V50m16 28V70" />
+                  <circle class="hand-joint" cx="68" cy="48" r="3.5" />
+                  <circle class="hand-joint" cx="84" cy="36" r="3.5" />
+                  <circle class="hand-joint" cx="100" cy="50" r="3.5" />
+                  <circle class="hand-joint" cx="116" cy="70" r="3.5" />
+                </svg>
+              </div>
+              <span>01 · 唤醒与刷新</span>
+              <h3>单掌张开</h3>
+              <p>五指张开，唤醒手部控制；每次操作后张掌可刷新动作状态。</p>
+            </article>
+
+            <article class="gesture">
+              <div class="gesture-visual">
+                <svg viewBox="0 0 160 160" aria-label="食指指向">
+                  <path class="hand-fill" d="M52 91V49a8 8 0 0 1 16 0v28-32a8 8 0 0 1 16 0v33-20a8 8 0 0 1 16 0v31-9a8 8 0 0 1 16 0v37c0 25-15 40-40 40h-4c-15 0-26-7-36-20l-18-24a9 9 0 0 1 14-11l12 14z" />
+                  <path class="hand-line" d="M68 77V49m16 26V45m16 37V67m16 32v-4" />
+                  <circle class="crosshair" cx="68" cy="38" r="8" fill="none" />
+                  <path class="crosshair" d="M68 20v10m0 16v10M50 38h10m16 0h10" />
+                  <circle class="hand-joint" cx="68" cy="49" r="3.5" />
+                  <circle class="hand-joint" cx="84" cy="45" r="3.5" />
+                  <circle class="hand-joint" cx="100" cy="58" r="3.5" />
+                  <circle class="hand-joint" cx="116" cy="67" r="3.5" />
+                </svg>
+              </div>
+              <span>02 · 移动指针</span>
+              <h3>只伸食指</h3>
+              <p>食指指向屏幕并移动手掌，十字标记与系统指针同步跟随。</p>
+            </article>
+
+            <article class="gesture">
+              <div class="gesture-visual">
+                <svg viewBox="0 0 160 160" aria-label="拇指与食指靠近">
+                  <path class="hand-fill" d="M52 91V49a8 8 0 0 1 16 0v28-22a8 8 0 0 1 16 0v26-14a8 8 0 0 1 16 0v29-7a8 8 0 0 1 16 0v34c0 25-15 40-40 40h-4c-15 0-26-7-36-20l-18-24a9 9 0 0 1 14-11l12 14z" />
+                  <path class="hand-line" d="M68 77V49m16 30V55m16 25V68m16 30v-6" />
+                  <path class="hand-line" d="M54 112c13-12 23-23 32-35" />
+                  <circle class="hand-joint" cx="87" cy="75" r="7" />
+                  <circle class="motion" cx="99" cy="56" r="11" />
+                </svg>
+              </div>
+              <span>03 · 点击与拖动</span>
+              <h3>双指靠近</h3>
+              <p>拇指与食指靠近完成点击；保持约一秒并按原姿势移动可拖动。</p>
+            </article>
+
+            <article class="gesture">
+              <div class="gesture-visual">
+                <svg viewBox="0 0 160 160" aria-label="食指中指并拢上下移动">
+                  <path class="hand-fill" d="M52 91V51a8 8 0 0 1 16 0v25-26a8 8 0 0 1 16 0v28-14a8 8 0 0 1 16 0v32-7a8 8 0 0 1 16 0v34c0 25-15 40-40 40h-4c-15 0-26-7-36-20l-18-24a9 9 0 0 1 14-11l12 14z" />
+                  <path class="hand-line" d="M68 76V51m16 25V50m16 31V67m16 31v-6" />
+                  <path class="motion" d="M126 43v65m-9-56 9-9 9 9m-18 47 9 9 9-9" />
+                  <circle class="hand-joint" cx="68" cy="51" r="3.5" />
+                  <circle class="hand-joint" cx="84" cy="50" r="3.5" />
+                </svg>
+              </div>
+              <span>04 · 页面滚动</span>
+              <h3>双指并拢</h3>
+              <p>食指与中指并拢，掌心向上或向下移动控制页面上滚和下滚。</p>
+            </article>
+
+            <article class="gesture">
+              <div class="gesture-visual">
+                <svg viewBox="0 0 160 160" aria-label="双手张开暂停">
+                  <path class="hand-fill" d="M15 83V61a5 5 0 0 1 10 0v13-18a5 5 0 0 1 10 0v20-14a5 5 0 0 1 10 0v24c0 17-10 27-26 27h-3c-10 0-17-5-23-13L4 85a6 6 0 0 1 9-7l7 8z" />
+                  <path class="hand-fill" d="M75 83V61a5 5 0 0 1 10 0v13-18a5 5 0 0 1 10 0v20-14a5 5 0 0 1 10 0v24c0 17-10 27-26 27h-3c-10 0-17-5-23-13L64 85a6 6 0 0 1 9-7l7 8z" transform="translate(65)" />
+                  <path class="hand-line" d="M25 70V61m10 9V56m10 14V62m10 9v-2M90 70V61m10 9V56m10 14V62m10 9v-2" />
+                  <path class="motion" d="M67 128h26" />
+                </svg>
+              </div>
+              <span>05 · 暂停与恢复</span>
+              <h3>双手张掌</h3>
+              <p>双手同时朝向摄像头张掌即暂停；分开后再次张掌恢复运行。</p>
+            </article>
+
+            <article class="gesture">
+              <div class="gesture-visual">
+                <svg viewBox="0 0 160 160" aria-label="解放手部控制">
+                  <path class="hand-fill" d="M52 91V48a8 8 0 0 1 16 0v29-40a8 8 0 0 1 16 0v36-34a8 8 0 0 1 16 0v38-22a8 8 0 0 1 16 0v42c0 25-15 41-40 41h-5c-15 0-26-7-36-20l-18-24a9 9 0 0 1 14-11l12 14z" />
+                  <path class="motion" d="M116 34a33 33 0 1 1-13-7" />
+                  <path class="motion" d="M103 19v12h12" />
+                </svg>
+              </div>
+              <span>06 · 安全释放</span>
+              <h3>张掌结束动作</h3>
+              <p>拖动结束时张掌释放鼠标；手部离开画面或暂停也会自动释放。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="shell">
+        <div class="heading">
+          <span class="eyebrow">本地安装与使用</span>
+          <h2>几分钟完成首次设置</h2>
+        </div>
+        <div class="install">
+          <ol class="steps">
+            <li>
+              <b>01</b>
+              <div>
+                <h3>安装 Windows 版本</h3>
+                <p>运行页面底部提供的本地安装包，按向导完成安装。</p>
+              </div>
+            </li>
+            <li>
+              <b>02</b>
+              <div>
+                <h3>注册本地账号</h3>
+                <p>打开“新用户注册”，填写用户名、邮箱和至少十位密码。首个账号自动成为管理员。</p>
+              </div>
+            </li>
+            <li>
+              <b>03</b>
+              <div>
+                <h3>完成测试示例</h3>
+                <p>跟随窗口内的动态图示测试指向、点击、拖动、滚动、暂停和恢复。</p>
+              </div>
+            </li>
+          </ol>
+          <aside class="requirements">
+            <span class="eyebrow">运行环境</span>
+            <h3>Windows x64</h3>
+            <ul>
+              <li>Windows 10 或 Windows 11</li>
+              <li>普通 USB 或内置摄像头</li>
+              <li>本地 MySQL 8.4 用户数据库</li>
+              <li>建议预留 1 GB 磁盘空间</li>
+            </ul>
+            <p>当前本地安装包路径：</p>
+            <div class="local-path" id="local-path">
+              F:\OpenCV人体动作识别系统\07_软件开发\human_action_system\dist\installer\人体动作识别系统-安装版-1.1.0.exe
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="download" class="shell" style="padding-top: 20px">
+        <div class="download-card">
+          <div>
+            <span class="eyebrow">当前版本 1.1.0</span>
+            <h2>开始无接触控制</h2>
+            <p>Windows x64 离线安装包，包含控制中心、识别核心和运行环境。</p>
+          </div>
+          <div class="download-actions">
+            <a class="button button-light" data-download href="#download">打开本地安装包</a>
+            <a class="sha-link" data-sha href="#download">查看 SHA-256 校验文件</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path
+              d="M10 17V7.5a2 2 0 0 1 4 0v8-4.5a2 2 0 0 1 4 0V16v-2.5a2 2 0 0 1 4 0V17v-1a2 2 0 0 1 4 0v5.5C26 26 22.5 29 18 29h-1c-3 0-5.5-1.5-8-5l-3.5-5a2.2 2.2 0 0 1 3.5-2.6L10 18z"
+              fill="#72e0ad"
+            />
+          </svg>
+        </span>
+        <span><strong>灵动控制</strong><small>人体动作识别系统</small></span>
+      </div>
+      <p>本地视觉交互 · Windows x64 · 视频默认不保存、不上传</p>
+    </footer>
+
+    <script>
+      (() => {
+        const localInstaller =
+          "file:///F:/OpenCV人体动作识别系统/07_软件开发/human_action_system/dist/installer/人体动作识别系统-安装版-1.1.0.exe";
+        const localSha =
+          "file:///F:/OpenCV人体动作识别系统/07_软件开发/human_action_system/dist/installer/人体动作识别系统-安装版-1.1.0.exe.sha256";
+        const webInstaller = "downloads/人体动作识别系统-安装版-1.1.0.exe";
+        const webSha = `${webInstaller}.sha256`;
+        const isLocalFile = window.location.protocol === "file:";
+
+        document.querySelectorAll("[data-download]").forEach((link) => {
+          link.href = isLocalFile ? localInstaller : webInstaller;
+        });
+        document.querySelectorAll("[data-sha]").forEach((link) => {
+          link.href = isLocalFile ? localSha : webSha;
+        });
+      })();
+    </script>
+  </body>
+</html>
